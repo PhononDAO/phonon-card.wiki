@@ -1,5 +1,13 @@
 # Phonon JavaCard reference implementation
 
+References:
+- Hinchy https://hackmd.io/hSTAMhYuTWunsmhU_R0CVg
+- Threat model https://hackmd.io/hHZ1Jdp6Qduh2bYA0-GEjA
+- Nate https://hackmd.io/GFSY7G-kRQaqAmxLjQyQwQ
+
+
+-----
+
 - Abstract
 - Introduction
 - Glossary
