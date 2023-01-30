@@ -5,7 +5,7 @@
         <tr>
             <th>Lifecycle</th>
             <th>Function</th>
-            <th>Command</th>
+            <th>Command / Message</th>
             <th>Authentication</th>
             <th>Comment</th>
         </tr>
