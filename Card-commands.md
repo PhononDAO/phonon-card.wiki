@@ -38,7 +38,7 @@
         <tr>
             <td rowspan=10>Usage</td>
             <td>Cardholder verification</td>
-            <td>pin()</td>
+            <td>auth()</td>
             <td>NONE/SecureChannel</td>
             <td>PIN verification and authentication token</td>
         </tr>
