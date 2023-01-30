@@ -140,6 +140,7 @@ Returns the state
 {
    "pubkey": "binary",
    "name": "string",
+   "nonce": "binary",
    "counter", "integer or binary?",
 }
 ```
