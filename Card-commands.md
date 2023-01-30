@@ -81,7 +81,7 @@
         </tr>
         <tr>
             <td>recv()</td>
-            <td>SecureChannel+PIN<sup>*</sup></td>
+            <td>SecureChannel<sup>*</sup>+PIN<sup>*</sup></td>
             <td>Receive phonon. See <a href="https://github.com/PhononDAO/phonon-card/issues/6">https://github.com/PhononDAO/phonon-card/issues/6</a></td>
         </tr>
         <tr>
