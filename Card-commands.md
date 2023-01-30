@@ -81,7 +81,7 @@
         </tr>
         <tr>
             <td>recv()</td>
-            <td>SecureChannel+PIN</td>
+            <td>SecureChannel+PIN<sup>*</sup></td>
             <td>Receive phonon. See <a href="https://github.com/PhononDAO/phonon-card/issues/6">https://github.com/PhononDAO/phonon-card/issues/6</a></td>
         </tr>
         <tr>
@@ -142,7 +142,8 @@
 {
    "pub": "public key point as byte string",
    "iat": "uint32",
-   "exp": "uint32"
+   "exp": "uint32",
+   "ver": "int, device firmware version"
 }
 ```
 
