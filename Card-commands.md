@@ -57,7 +57,7 @@
         <tr>
             <td>create()</td>
             <td>SecureChannel+PIN</td>
-            <td>Generate a new phonon (keypair)</td>
+            <td>Generate a new phonon (keypair) (state: NEW)</td>
         </tr>
         <tr>
             <td>metadata()</td>
@@ -67,7 +67,7 @@
         <tr>
             <td>open()</td>
             <td>SecureChannel+PIN</td>
-            <td>Reveal a phonon private key</td>
+            <td>Reveal a phonon private key (state: OPENED)</td>
         </tr>
         <tr>
             <td>prove()</td>
@@ -77,7 +77,7 @@
         <tr>
             <td>send()</td>
             <td>SecureChannel+PIN</td>
-            <td>Send phonon</td>
+            <td>Send phonon (state: SENT)</td>
         </tr>
         <tr>
             <td>recv()</td>
@@ -87,22 +87,22 @@
         <tr>
             <td>delete()</td>
             <td>SecureChannel+PIN</td>
-            <td>Permanently delete sent or opened phonon</td>
+            <td>Permanently delete SENT or OPENED phonon</td>
         </tr>
     </tbody>
 </table>
 
 # Application lifecycles
-- INSTALLED
+- **INSTALLED**
   - Applet has been installed to the card, resources have been allocated
-- INITIALIZED
+- **INITIALIZED**
   - Applet certificate has been loaded
-- CONFIGURED
+- **CONFIGURED**
   - Trust anchor loaded. Applet is now usable
 - BLOCKED
   - Cardholder verification has been blocked until a PUK is used.
   - MAYBE omitted. See https://github.com/PhononDAO/phonon-card/issues/3
-- TERMINATED
+- **TERMINATED**
   - send() and create() are blocked, only recv(), delete() and open() is possible
   - See https://github.com/PhononDAO/phonon-card/issues/1 for rationale
 
@@ -131,8 +131,7 @@
 - Messages are encoded as CBOR, with constraints. See https://fidoalliance.org/specs/fido-v2.1-ps-20210615/fido-client-to-authenticator-protocol-v2.1-ps-20210615.html#message-encoding
 - Documentation uses JSON for human-readability
 - APDU protocol TBD (single command)
-- Secure Channel messaging format TBD (same as APDU protocol with different CBOR)
-
+- Secure Channel messaging format TBD (SCP03 semantics with payload + MAC)
 
 # Commands
 ## info()
