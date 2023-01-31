@@ -37,16 +37,16 @@
         </tr>
         <tr>
             <td rowspan=10>Usage</td>
-            <td>Cardholder verification</td>
-            <td>auth()</td>
-            <td>NONE/SecureChannel</td>
-            <td>PIN verification and authentication token</td>
-        </tr>
-        <tr>
             <td>Secure session</td>
             <td>session()</td>
             <td>NONE</td>
             <td>Opens secure session</td>
+        </tr>
+        <tr>
+            <td>Cardholder verification</td>
+            <td>auth()</td>
+            <td>NONE/SecureChannel</td>
+            <td>PIN verification and authentication token</td>
         </tr>
         <tr>
             <td rowspan=8>Phonon management</td>
