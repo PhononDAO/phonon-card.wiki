@@ -92,6 +92,25 @@
     </tbody>
 </table>
 
+# Phonon card assurances
+Besides the "traditional" confidentiality and integrity assurances of a secure element, the Phonon card application provides (and Phonon protocol depends upon) two assurances:
+- Sender (Alice) will atomically convert a phonon into a phonon transfer package, before revealing the transfer package. The state of the phonon transitions from SENDABLE to SENT before the transfer package is returned. This means that the availability of a transfer package assures that the sender no longer has access to the mentioned phonon.
+- Receiver (Bob) will atomically store the decrypted phonon transfer package and store the counter included in the package. A stored phonon transits from RECEIVED to SENDABLE state together with setting the new counter value. As the stored counter value MUST be smaller than the counter in any receivable transfer package, this assures that a transfer package can only be ingested once.
+
+These two "ratchets", together with the key derivation scheme scoped for a single phonon transfer between Alice and Bob, provide the assurances needed for _sole ownership_ of a phonon.
+
+# Phonon transfer package key derivation
+Confidentiality of the private key is assured by deriving a unique key for a specific transaction. To transfer phonon X (X_pub, X_priv) from Alice (Alice_cert(Alice_pub), Alice_priv) to Bob (Bob_cert(Bob_pub), Bob_priv, card counter C), a key is derived as follows:
+- Alice derives a shared secret Z between Alice_priv and Bob_pub: Z = ECDH(Alice_priv, Bob_pub)
+- Alice derives a phonon encryption key from Z and transaction details with HKDF: K_aes = HKDF_SHA256(Z, B_pub || X_pub || C)
+- Alice encrypts the sensitive part of the phonon X with K_aes: T_cryptogram = AES(K_aes, X_priv)
+- Alice signs the transfer package: TP = ECDSA(Alice_priv, MSG(Alice_cert, Bob_pub, X_pub, T_cryptogram, C))
+
+When receiving the phonon, Bob does:
+- verifies the signature of the TP
+Note: the counter might have a label associated with it ('active' or 'passive'), in which case it will be part of the KDF input data
+
+
 # Application lifecycles
 - **INSTALLED**
   - Applet has been installed to the card, resources have been allocated
