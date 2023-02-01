@@ -94,8 +94,8 @@
 
 # Phonon card assurances
 Besides the "traditional" confidentiality and integrity assurances of a secure element, the Phonon card application provides (and Phonon protocol depends upon) two assurances:
-- Sender (Alice) will atomically convert a phonon into a phonon transfer package, before revealing the transfer package. The state of the phonon transitions from SENDABLE to SENT before the transfer package is returned. This means that the availability of a transfer package assures that the sender no longer has access to the mentioned phonon.
-- Receiver (Bob) will atomically store the decrypted phonon transfer package and store the counter included in the package. A stored phonon transits from RECEIVED to SENDABLE state together with setting the new counter value. As the stored counter value MUST be smaller than the counter in any receivable transfer package, this assures that a transfer package can only be ingested once.
+- Sender (Alice) will atomically convert a phonon into a phonon transfer package, before revealing the transfer package. The state of the phonon transitions from SENDABLE to SENT before the transfer package is returned. This means that the availability of a transfer package assures that the sender no longer has access to the mentioned phonon. **Phonon become unavailable for sender before transfer package is revealed**
+- Receiver (Bob) will atomically store the decrypted phonon transfer package and store the counter included in the package. A stored phonon transits from RECEIVED to SENDABLE state together with setting the new counter value. As the stored counter value MUST be smaller than the counter in any receivable transfer package, this assures that a transfer package can only be ingested once. **Counter is always increased together with phonon becoming usable**
 
 These two "ratchets", together with the key derivation scheme scoped for a single phonon transfer between Alice and Bob, provide the assurances needed for _sole ownership_ of a phonon.
 
