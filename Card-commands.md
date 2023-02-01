@@ -57,7 +57,7 @@
         <tr>
             <td>create()</td>
             <td>SecureChannel+PIN</td>
-            <td>Generate a new phonon (keypair) (state: NEW)</td>
+            <td>Generate a new phonon (keypair) (state: SENDABLE)</td>
         </tr>
         <tr>
             <td>metadata()</td>
@@ -72,7 +72,7 @@
         <tr>
             <td>prove()</td>
             <td>SecureChannel+PIN</td>
-            <td>Prove ownership of phonon</td>
+            <td>Prove ownership of phonon (state: SENDABLE)</td>
         </tr>
         <tr>
             <td>send()</td>
@@ -82,7 +82,7 @@
         <tr>
             <td>recv()</td>
             <td>SecureChannel<sup>*</sup>+PIN<sup>*</sup></td>
-            <td>Receive phonon. See <a href="https://github.com/PhononDAO/phonon-card/issues/6">https://github.com/PhononDAO/phonon-card/issues/6</a></td>
+            <td>Receive phonon. See <a href="https://github.com/PhononDAO/phonon-card/issues/6">https://github.com/PhononDAO/phonon-card/issues/6</a> (state: SENDABLE)</td>
         </tr>
         <tr>
             <td>delete()</td>
@@ -95,7 +95,7 @@
 # Phonon card assurances
 Besides the "traditional" confidentiality and integrity assurances of a secure element, the Phonon card application provides (and Phonon protocol depends upon) two assurances:
 - Sender (Alice) will atomically convert a phonon into a phonon transfer package, before revealing the transfer package. The state of the phonon transitions from SENDABLE to SENT before the transfer package is returned. This means that the availability of a transfer package assures that the sender no longer has access to the mentioned phonon. **Phonon become unavailable for sender before transfer package is revealed**
-- Receiver (Bob) will atomically store the decrypted phonon transfer package and store the counter included in the package. A stored phonon transits from RECEIVED to SENDABLE state together with setting the new counter value. As the stored counter value MUST be smaller than the counter in any receivable transfer package, this assures that a transfer package can only be ingested once. **Counter is always increased together with phonon becoming usable**
+- Receiver (Bob) will atomically store the decrypted phonon transfer package together with storing the counter included in the package. A stored phonon transits to SENDABLE state together with setting the new counter value. As the stored counter value MUST be smaller than the counter in any receivable transfer package, this assures that a transfer package can only be ingested once. **Counter is always stored together with phonon becoming SENDABLE**
 
 These two "ratchets", together with the key derivation scheme scoped for a single phonon transfer between Alice and Bob, provide the assurances needed for _sole ownership_ of a phonon.
 
@@ -145,8 +145,7 @@ Note: the counter might have a label associated with it ('active' or 'passive'),
 
 
 # Phonon lifecycles
-- NEW - after create()
-- SENDABLE - after recv() or metadata()
+- SENDABLE - after recv() or create()
 - SENT - after send()
 - OPENED - after open()
 
