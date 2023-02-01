@@ -103,13 +103,31 @@ These two "ratchets", together with the key derivation scheme scoped for a singl
 Confidentiality of the private key is assured by deriving a unique key for a specific transaction. To transfer phonon X (X_pub, X_priv) from Alice (Alice_cert(Alice_pub), Alice_priv) to Bob (Bob_cert(Bob_pub), Bob_priv, card counter C), a key is derived as follows:
 - Alice derives a shared secret Z between Alice_priv and Bob_pub: Z = ECDH(Alice_priv, Bob_pub)
 - Alice derives a phonon encryption key from Z and transaction details with HKDF: K_aes = HKDF_SHA256(Z, B_pub || X_pub || C)
-- Alice encrypts the sensitive part of the phonon X with K_aes: T_cryptogram = AES(K_aes, X_priv)
+- Alice encrypts the sensitive part of the phonon X with K_aes: T_cryptogram = AES_enc(K_aes, X_priv)
 - Alice signs the transfer package: TP = ECDSA(Alice_priv, MSG(Alice_cert, Bob_pub, X_pub, T_cryptogram, C))
+- Applet atomically transitions phonon X to SENT state before revealing the phonon outside of the security boundary of the applet
 
-When receiving the phonon, Bob does:
-- verifies the signature of the TP
+When receiving the phonon, Bob (and his applet) does:
+- verifies the signature of the TP to match the included certificate Alice_cert and the validity of the certificate towards the on-card trust root TRUST_pub
+- verifies that the counter C is higher than the on-card counter
+- derives shared secret between Alice_pub and Bob_priv: Z = ECDH(Alice_pub, Bob_priv)
+- derives phonon encryption key from Z, counter C and transaction details: K_aes = HKDF_SHA256(Z, B_pub || X_pub || C)
+- decrypts T_cryptogram of the transfer package: X_priv = AES_dec(K_aes, T_cryptogram)
+- verifies that the private key and public key match
+- applet atomically stores thew included counter value C and the decrypted phonon private key X_priv with the state SENDABLE
+
 Note: the counter might have a label associated with it ('active' or 'passive'), in which case it will be part of the KDF input data
 
+
+# Phonon Transfer Package
+- Encoded as a CBOR structure ARRAY
+- fields:
+  1. package version (integer) - 1 for current version
+  2. sender certificate (byte string)
+  3. encrypted payload (byte string)
+  4. plaintext payload (CBOR object, or maybe byte string, possibly containing cbor object?)
+  5. transfer parameters (counter, counter label, ...) (CBOR object)
+  6. sender signature of all previous elements concatenated as CBOR elements, without array header (byte string)
 
 # Application lifecycles
 - **INSTALLED**
@@ -148,6 +166,7 @@ Note: the counter might have a label associated with it ('active' or 'passive'),
 ```
 # Protocol rules
 - Messages are encoded as CBOR, with constraints. See https://fidoalliance.org/specs/fido-v2.1-ps-20210615/fido-client-to-authenticator-protocol-v2.1-ps-20210615.html#message-encoding
+- Messages sent to the card MUST follow the CTAP encoding, while messages from the card MAY use indefinite length encoding. Clients MUST be lenient
 - Documentation uses JSON for human-readability
 - APDU protocol TBD (single command)
 - Secure Channel messaging format TBD (SCP03 semantics with "payload + MAC" with encryption and random challenge)
@@ -155,7 +174,7 @@ Note: the counter might have a label associated with it ('active' or 'passive'),
 # Certificate format
 - Utilizes CBOR as well for easy on-card parsing
 - Includes start and end dates
-- Similar to JWT
+- Similar to JWT. Encoded as a byte string in other CBOR structures.
 
 ```json
 {
